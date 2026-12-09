@@ -1,0 +1,24 @@
+family:
+  name: omniauth
+  mode: sibling_repos
+
+release:
+  graph_contract: registry_only
+
+members:
+  roots:
+    - omniauth-identity
+    - omniauth-jwt2
+    - omniauth-ldap
+  exclude:
+    - "omniauth-jwt/**"
+  order:
+    mode: dependency
+    hints:
+      - omniauth-identity
+      - omniauth-jwt2
+      - omniauth-ldap
+
+pre_release:
+  image_url_skip_patterns:
+    - https://img.shields.io/*
